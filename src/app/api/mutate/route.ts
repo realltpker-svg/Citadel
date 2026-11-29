@@ -197,9 +197,14 @@ export async function POST(request: Request) {
     `insert into ${table} (${cols.join(", ")})
      values (${placeholders.join(", ")})
      on conflict (id) do update set ${updates}
+     where ${table}.owner = excluded.owner
      returning *`,
     values,
   );
+
+  if (!rows[0]) {
+    return Response.json({ error: "forbidden" }, { status: 403, headers: noStore });
+  }
 
   return Response.json({ row: rows[0] }, { headers: noStore });
 }
