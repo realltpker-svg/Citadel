@@ -55,7 +55,10 @@ export async function sendPushToOwner(
   return sent;
 }
 
-export async function processDueReminders(now = new Date()): Promise<number> {
+export async function processDueReminders(
+  now = new Date(),
+  ownerFilter?: string,
+): Promise<number> {
   const rows = await sql<{
     id: string;
     owner: string;
@@ -68,10 +71,11 @@ export async function processDueReminders(now = new Date()): Promise<number> {
     `select id, owner, title, body, due_at, nag, snooze_until
      from reminders
      where completed = false
+       and ($2::text is null or owner = $2)
        and coalesce(snooze_until, due_at) <= $1
        and (last_notified_at is null or (nag = true and last_notified_at < $1::timestamptz - interval '5 minutes'))
      limit 50`,
-    [now.toISOString()],
+    [now.toISOString(), ownerFilter ?? null],
   );
   let n = 0;
   for (const r of rows) {
@@ -86,8 +90,8 @@ export async function processDueReminders(now = new Date()): Promise<number> {
       [randomUUID(), r.owner, r.title, r.body, JSON.stringify({ reminderId: r.id })],
     );
     await sql(
-      "update reminders set last_notified_at = now(), updated_at = now() where id = $1",
-      [r.id],
+      "update reminders set last_notified_at = now(), updated_at = now() where id = $1 and owner = $2",
+      [r.id, r.owner],
     );
     n += 1;
   }

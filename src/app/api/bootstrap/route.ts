@@ -12,9 +12,9 @@ export async function GET(request: Request) {
   if (viewer instanceof Response) return viewer;
   const owner = ownerKey(viewer);
 
-  // Best-effort due reminder processing on session load
+  // Best-effort due reminder processing for this viewer only
   try {
-    await processDueReminders();
+    await processDueReminders(new Date(), owner);
   } catch {
     /* ignore locally */
   }

@@ -15,12 +15,17 @@ export async function POST(request: Request) {
   if (!body.endpoint || !body.keys?.p256dh || !body.keys?.auth) {
     return Response.json({ error: "invalid" }, { status: 400, headers: noStore });
   }
-  await sql(
+  const rows = await sql(
     `insert into push_subscriptions (id, owner, endpoint, keys)
      values ($1,$2,$3,$4::jsonb)
-     on conflict (endpoint) do update set owner = excluded.owner, keys = excluded.keys`,
+     on conflict (endpoint) do update set keys = excluded.keys
+     where push_subscriptions.owner = excluded.owner
+     returning id`,
     [randomUUID(), owner, body.endpoint, JSON.stringify(body.keys)],
   );
+  if (!rows[0]) {
+    return Response.json({ error: "endpoint_taken" }, { status: 409, headers: noStore });
+  }
   return Response.json({ ok: true }, { headers: noStore });
 }
 
