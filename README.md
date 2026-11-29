@@ -48,3 +48,17 @@ Generate keys: `npx web-push generate-vapid-keys`
 ## Modules
 
 Command Center · Quick Notepad · Notes · Tasks · Reminders · Calendar (NL holidays) · Alarms · Timers · Projects · Idea Vault · Lists · World Clock · Weather · Notifications · Assistant (deterministic NL/EN) · Search · Morning/Evening Briefing · Settings
+
+---
+
+## HOLLOW DESCENT
+
+The action RPG lives in [`hollow-descent/`](./hollow-descent/):
+
+```bash
+cd hollow-descent
+npm install
+npm run dev
+```
+
+See `hollow-descent/README.md` and `hollow-descent/DEPLOY.md`.
