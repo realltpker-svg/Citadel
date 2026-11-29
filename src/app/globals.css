@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #020617;
+  --foreground: #e2e8f0;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --nav-h: 4.25rem;
+  --topbar-h: 3.5rem;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(34, 211, 238, 0.09), transparent 55%),
+    radial-gradient(900px 480px at 100% 0%, rgba(14, 116, 144, 0.14), transparent 48%),
+    linear-gradient(180deg, #020617 0%, #030b1a 42%, #07111f 100%);
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+}
+
+@layer utilities {
+  .safe-px {
+    padding-left: max(1rem, var(--safe-left));
+    padding-right: max(1rem, var(--safe-right));
+  }
+
+  .pt-safe-top {
+    padding-top: var(--safe-top);
+  }
+
+  .pb-safe-bottom {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .hud-line {
+    background:
+      linear-gradient(180deg, rgba(19, 32, 56, 0.92), rgba(10, 22, 40, 0.88));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .hud-edge {
+    border: 1px solid rgba(30, 58, 95, 0.7);
+  }
+}
+
+.vigil-root[data-reduced="true"] * {
+  animation: none !important;
+}
+
+.vigil-light {
+  animation: pulse-soft 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vigil-light {
+    animation: none;
+  }
+}
